@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎂 Happy Birthday BBG !!!!</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- SPARKLE CURSOR -->
+  <div id="cursor-sparkle"></div>
+
+  <!-- ACHIEVEMENT POPUP -->
+  <div id="achievement" class="achievement hidden">
+    🏆 Achievement Unlocked: <span id="achievement-text"></span>
+  </div>
+
+  <!-- RANDOM POPUP -->
+  <div id="random-popup" class="random-popup hidden">
+    <span id="random-popup-text"></span>
+    <button onclick="closeRandomPopup()">✕</button>
+  </div>
+
+  <!-- ==================== SCREEN 1: ENTRY ==================== -->
+  <div id="screen-entry" class="screen active">
+    <div class="entry-card">
+      <div class="entry-emoji bounce">👀</div>
+      <h1 class="entry-title">aaj aapka thoda time milega kya ..... maybe just <br/><span class="highlight">5 minutes?</span></h1>
+      <p class="entry-sub">Promise it'll be worth it 🤞</p>
+      <div class="btn-row">
+        <button class="btn btn-yes" onclick="entryYes()">chal lele</button>
+        <button class="btn btn-no" id="entry-no" onclick="entryNo()">No 🙄</button>
+      </div>
+    </div>
+    <div class="floating-emojis">
+      <span>🎂</span><span>✨</span><span>🎈</span><span>🌸</span><span>💕</span><span>🎉</span>
+    </div>
+  </div>
+
+  <!-- ==================== SCREEN 1b: PLEADING ==================== -->
+  <div id="screen-plead" class="screen">
+    <div class="plead-card">
+      <div class="plead-emoji" id="plead-emoji">😭</div>
+      <h2 class="plead-text" id="plead-text">rooo duuuu kyaaaaa 😭</h2>
+      <div class="btn-row">
+        <button class="btn btn-yes" id="plead-okay" onclick="pleasedOkay()">ok this time</button>
+        <button class="btn btn-no" id="plead-no" onclick="pleadNo()">then also no</button>
+      </div>
+      <p class="plead-hint" id="plead-hint">You have a choice... for now 😈</p>
+    </div>
+  </div>
+
+  <!-- ==================== SCREEN 2: LOADING ==================== -->
+  <div id="screen-loading" class="screen">
+    <div class="loading-card">
+      <div class="loading-emoji spin">⚙️</div>
+      <h2>Loading something fun...</h2>
+      <div class="fake-bar-wrap">
+        <div class="fake-bar" id="fake-bar"></div>
+      </div>
+      <p id="loading-label" class="loading-label">Collecting chaos... 0%</p>
+    </div>
+  </div>
+
+  <!-- ==================== SCREEN 3: EGG GAME ==================== -->
+  <div id="screen-eggs" class="screen">
+    <div class="screen-header">
+      <h2>🥚 Crack the Eggs!</h2>
+      <p>Tap all the eggs to collect letters ✨</p>
+    </div>
+    <div class="egg-progress">
+      <span id="egg-counter">0 / 6 cracked</span>
+    </div>
+    <div class="eggs-grid" id="eggs-grid"></div>
+    <button class="btn btn-yes hidden" id="egg-continue" onclick="goToGame()">Continue 🐣</button>
+
+    <!-- Letter display -->
+    <div class="letter-modal hidden" id="letter-modal">
+      <div class="letter-card">
+        <div class="letter-emoji">💌</div>
+        <div class="letter-content" id="letter-content"></div>
+        <button class="btn btn-yes" onclick="closeLetter()">Aww okay 🥰</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCREEN 4: FRIENDSHIP DETECTION GAME ==================== -->
+  <div id="screen-game" class="screen">
+    <div class="screen-header">
+      <h2>🎯 Friendship Detection Test</h2>
+      <p>Answer to prove you deserve the title 😤</p>
+    </div>
+    <div id="quiz-container"></div>
+  </div>
+
+  <!-- ==================== SCREEN 5: RESULT ==================== -->
+  <div id="screen-result" class="screen">
+    <div class="result-card" id="result-card"></div>
+  </div>
+
+  <!-- ==================== SCREEN 6: FRIENDSHIP METER ==================== -->
+  <div id="screen-meter" class="screen">
+    <div class="meter-card">
+      <h2>📊 Official Friendship Level</h2>
+      <div class="meter-wrap">
+        <div class="meter-fill" id="meter-fill"></div>
+      </div>
+      <div class="meter-label" id="meter-label">Calculating... 🤔</div>
+      <div class="meter-score hidden" id="meter-score">100 / 100 💥</div>
+      <button class="btn btn-yes hidden" id="meter-continue" onclick="goToMemories()">See Our Memories 📸</button>
+    </div>
+  </div>
+
+  <!-- ==================== SCREEN 7: MEMORIES ==================== -->
+  <div id="screen-memories" class="screen">
+    <div class="screen-header">
+      <h2>📸 Memory Vault</h2>
+      <p>Click to unlock 🔓</p>
+    </div>
+    <div class="memories-grid" id="memories-grid">
+      <!-- Populated by JS -->
+    </div>
+    <button class="btn btn-yes" onclick="goToVideo()" style="margin-top:2rem">Next Up 🎥</button>
+
+    <!-- Photo Modal -->
+    <div class="photo-modal hidden" id="photo-modal">
+      <div class="photo-modal-inner">
+        <button class="close-btn" onclick="closePhotoModal()">✕</button>
+        <img src="" alt="memory" id="modal-img" />
+        <p id="modal-caption" class="modal-caption"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCREEN 8: VIDEO ==================== -->
+  <div id="screen-video" class="screen">
+    <div class="screen-header">
+      <h2>🎥 Our Movie</h2>
+      <p>Popcorn ready? 🍿</p>
+    </div>
+    <div class="video-wrap">
+      <div class="video-thumb" onclick="playVideo()">
+        <div class="play-icon">▶</div>
+        <p>Click to play our memories 💕</p>
+      </div>
+      <video id="our-video" class="hidden" controls>
+        <source src="video.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+    </div>
+    <button class="btn btn-yes" onclick="goToFriendshipMoment()" style="margin-top:2rem">Next ➡️</button>
+  </div>
+
+  <!-- ==================== SCREEN 9: FRIENDSHIP MOMENT ==================== -->
+  <div id="screen-friendship" class="screen">
+    <div class="screen-header">
+      <h2>📸 The Special One</h2>
+      <p>Click the camera to reveal 🤫</p>
+    </div>
+    <div class="camera-wrap">
+      <div class="camera-icon" id="camera-icon" onclick="revealFriendPhoto()">📸</div>
+      <p class="camera-hint">Don't be shy, click it!</p>
+    </div>
+    <div class="friend-photo-wrap hidden" id="friend-photo-wrap">
+      <img src="photo.jpg" alt="friendship moment" class="friend-photo" />
+      <p class="friend-caption">This one ... No explanation needed.</p>
+    </div>
+    <button class="btn btn-yes hidden" id="friend-continue" onclick="goToFinal()">Last Stop 💌</button>
+  </div>
+
+  <!-- ==================== SCREEN 10: FINAL MESSAGE ==================== -->
+  <div id="screen-final" class="screen">
+    <div class="final-card">
+      <div class="final-header">
+        <span class="final-emoji">🎂</span>
+        <h2>Happy Birthday, <span class="highlight">my jaaneman</span>! 🎉</h2>
+      </div>
+      <div class="typewriter-wrap">
+        <p id="typewriter-text" class="typewriter-text"></p>
+      </div>
+      <div class="final-footer hidden" id="final-footer">
+        <div class="firework-row">🎆🎇✨🎉🥳🎊</div>
+        <p class="sign-off">With all the chaos and love,<br/><strong>Your Bestie 💕</strong></p>
+        <button class="btn btn-yes" onclick="restartAll()">Play Again 🔄</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
